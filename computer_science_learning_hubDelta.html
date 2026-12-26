@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Computer Science Learning Hub | พื้นฐานคอมพิวเตอร์</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#18283d;--line:#2a3b52;--text:#edf4ff;--muted:#a8b8cc;--cyan:#62e4df;--blue:#79a9ff;--yellow:#ffd477;--green:#8be0ad;--red:#ff9292;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#1a3450 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.72 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}.sidebar{height:100vh;position:sticky;top:0;overflow:auto;padding:25px 18px;background:#0d1726;border-right:1px solid var(--line)}.brand{font-weight:850;font-size:19px;letter-spacing:.2px}.brand span{color:var(--cyan)}.subbrand{color:var(--muted);font-size:12px;margin:2px 0 22px}.search{width:100%;background:#15243a;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}.search:focus{border-color:var(--cyan)}.navlabel{font-size:11px;color:#748ba5;letter-spacing:1.5px;margin:22px 9px 8px}.nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:0;color:var(--muted);padding:10px;border-radius:11px;cursor:pointer;margin:2px 0}.nav button:hover,.nav button.active{background:#1b3048;color:white}.nav .num{font-size:11px;color:var(--cyan);font-weight:800;width:22px}.side-note{font-size:12px;color:#8295ac;border-top:1px solid var(--line);padding-top:15px;margin-top:24px}
+main{max-width:1200px;width:100%;padding:42px clamp(20px,5vw,70px) 80px;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px}.pill{border:1px solid #31536b;color:var(--cyan);padding:5px 10px;border-radius:999px;font-size:12px}.hero{padding:42px 0 30px}.eyebrow{color:var(--cyan);font-size:13px;font-weight:750;letter-spacing:1.5px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.12;margin:13px 0}.hero p{max-width:760px;color:var(--muted);font-size:17px}.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:25px}.stat{background:linear-gradient(145deg,#1a3048,#122035);border:1px solid var(--line);border-radius:15px;padding:17px}.stat b{font-size:26px;color:var(--cyan);display:block}.stat span{color:var(--muted);font-size:12px}
+.progress-wrap{background:#1b2b40;height:7px;border-radius:20px;overflow:hidden;margin-top:12px}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:.3s}
+.section{display:none;animation:fade .25s ease}.section.active{display:block}@keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+h2{font-size:30px;line-height:1.25;margin:10px 0 8px}h3{font-size:20px;margin:22px 0 9px;color:#dceaff}h4{margin:0 0 7px;color:var(--cyan)}p{margin:8px 0 13px}.lead{color:var(--muted);max-width:850px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px}.card p:last-child{margin-bottom:0}.card ul,.card ol{padding-left:21px;margin:8px 0}.card li{margin:5px 0}.wide{grid-column:1/-1}.callout{border-left:3px solid var(--yellow);background:#2a281f;padding:13px 16px;border-radius:0 12px 12px 0;color:#f5e8c8;margin:15px 0}.good{border-left-color:var(--green);background:#172b2a;color:#d7f6e6}.formula{font-family:ui-monospace,Consolas,monospace;background:#0a1422;border:1px solid #2b4058;padding:12px 14px;border-radius:11px;display:block;overflow:auto;color:#a8f2e7;margin:9px 0}.tag{display:inline-block;font-size:11px;border:1px solid #35516b;color:#a9c8e8;padding:2px 8px;border-radius:999px;margin:2px}.table-wrap{overflow:auto;margin:12px 0}table{width:100%;border-collapse:collapse;min-width:520px;background:#101c2c;border-radius:12px;overflow:hidden}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--cyan);background:#192b40;font-size:13px}td{font-size:14px;color:#d5e1ef}.diagram{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:#0e1a2a;padding:16px;border-radius:14px;border:1px solid var(--line);margin:12px 0}.node{background:#1c3550;border:1px solid #3b607f;border-radius:10px;padding:9px 13px;text-align:center}.arrow{color:var(--cyan);font-weight:900}.quiz{background:#14253a;border:1px solid #35516b;border-radius:16px;padding:19px;margin-top:25px}.quiz h3{margin-top:0}.q{padding:12px 0;border-top:1px solid #2d435b}.q:first-of-type{border-top:0}.q label{display:block;margin:6px 0;color:#d3dfed;cursor:pointer}.q input{accent-color:var(--cyan);margin-right:7px}.check{background:var(--cyan);color:#09202b;border:0;border-radius:10px;padding:10px 16px;font-weight:800;cursor:pointer}.feedback{margin-top:10px;font-weight:700}.muted{color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.ghost{background:#1b2c42;border:1px solid var(--line);color:var(--text);padding:9px 13px;border-radius:10px;cursor:pointer}.ghost:hover{border-color:var(--cyan)}.footer{border-top:1px solid var(--line);margin-top:55px;padding-top:20px;color:#8194ab;font-size:12px}
+.mobilebar{display:none}.empty{display:none;background:#17283d;border-radius:12px;padding:20px;color:var(--muted)}
+@media(max-width:850px){.layout{display:block}.sidebar{height:auto;position:relative;border-right:0;border-bottom:1px solid var(--line);padding:15px}.subbrand{margin-bottom:10px}.nav{display:flex;overflow:auto;gap:5px;padding:4px 0}.navlabel,.side-note{display:none}.nav button{white-space:nowrap;width:auto;padding:8px 10px;font-size:13px}.nav .num{width:auto}.search{max-width:100%}main{padding:25px 18px 60px}.hero{padding-top:25px}.hero-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:580px){.cards{grid-template-columns:1fr}.wide{grid-column:auto}.hero-grid{gap:7px}.stat{padding:11px}.stat b{font-size:21px}.stat span{font-size:10px}h2{font-size:26px}}
+</style>
+<style>
+main{max-width:940px}body{font-size:17.5px;line-height:1.85}
+.cards{grid-template-columns:minmax(0,1fr)}.lead,.hero p{color:#d3dfee}
+.card li{margin:9px 0}h3{margin-top:30px}table{font-size:16px}
+.easy{background:#16333a;border:1px solid #3c7f80;border-radius:16px;padding:16px 20px;margin:18px 0}
+.easy b{color:var(--cyan)}#cv{max-width:220px}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">CS <span>LEARNING HUB</span></div><div class="subbrand">พื้นฐานคอมพิวเตอร์ • ฉบับเรียนรู้ด้วยตนเอง</div>
+  <input class="search" id="search" placeholder="ค้นหาคำศัพท์หรือหัวข้อ..." aria-label="ค้นหาบทเรียน">
+  <div class="navlabel">COURSE CONTENT</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="home"><span class="num">⌂</span> ภาพรวมหลักสูตร</button>
+    <button data-page="problem"><span class="num">01</span> การแก้ปัญหาและอัลกอริทึม</button>
+    <button data-page="computer"><span class="num">02</span> พื้นฐานและสถาปัตยกรรมคอมพิวเตอร์</button>
+    <button data-page="number"><span class="num">03</span> ระบบเลขและข้อมูลตัวเลข</button>
+    <button data-page="text"><span class="num">04</span> ตัวอักษรและ Encoding</button>
+    <button data-page="logic"><span class="num">05</span> Logic Gates & Circuits</button>
+    <button data-page="searchsort"><span class="num">06</span> Searching & Sorting</button>
+    <button data-page="university"><span class="num">07</span> University Computer Basics</button>
+    <button data-page="pc"><span class="num">08</span> PC Technology (บทเรียนจีน)</button>
+    <button data-page="glossary"><span class="num">09</span> คลังคำศัพท์</button>
+    <button data-page="exam"><span class="num">10</span> แบบทดสอบรวม</button>
+  </nav>
+  <div class="side-note">เคล็ดลับ: อ่านแนวคิด → ดูตัวอย่าง → ทดลองตอบ Quiz → กลับมาทบทวนจุดที่พลาด</div>
+</aside>
+<main>
+  <div class="topline"><span>SELF-PACED COURSE / COMPUTER SCIENCE</span><span class="pill">THAI + ENGLISH TERMS</span></div>
+  <section class="section active" id="home">
+    <div class="hero">
+      <div class="eyebrow">LEARN • UNDERSTAND • PRACTICE</div>
+      <h1>เข้าใจคอมพิวเตอร์<br><span style="color:var(--cyan)">ตั้งแต่บิตจนถึงอัลกอริทึม</span></h1>
+      <p>เว็บไซต์บทเรียนแบบเรียนรู้ด้วยตนเอง รวบรวมเนื้อหาจากเอกสารประกอบการเรียนที่ให้มา ตั้งแต่การแทนค่าข้อมูล ระบบเลข สถาปัตยกรรมคอมพิวเตอร์ วงจรตรรกะ ไปจนถึงการค้นหาและเรียงลำดับ พร้อมตัวอย่าง ตารางสรุป และแบบทดสอบ</p>
+      <div class="hero-grid">
+        <div class="stat"><b>8</b><span>หมวดบทเรียนหลัก</span></div>
+        <div class="stat"><b>10+</b><span>หัวข้อฝึกคิดและทบทวน</span></div>
+        <div class="stat"><b>∞</b><span>กลับมาเรียนซ้ำได้</span></div>
+      </div>
+      <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+      <p class="muted" id="progressText">เริ่มเรียนได้เลย — ความคืบหน้า 0%</p>
+    </div>
+    <h2>เส้นทางการเรียนรู้</h2><p class="lead">เนื้อหาถูกเรียงจากพื้นฐานไปสู่การประยุกต์ เพื่อให้เห็นว่าข้อมูลถูกแทนค่า ประมวลผล และนำไปใช้แก้ปัญหาอย่างไร</p>
+    <div class="cards">
+      <div class="card"><h4>01 · คิดอย่างเป็นระบบ</h4><p>ทำความเข้าใจปัญหา ออกแบบอัลกอริทึม ใช้ array และ record</p></div>
+      <div class="card"><h4>02 · รู้จักเครื่องคอมพิวเตอร์</h4><p>องค์ประกอบ CPU, memory, bus และวงจร Fetch–Decode–Execute</p></div>
+      <div class="card"><h4>03 · เข้าใจภาษาเครื่อง</h4><p>Binary, hexadecimal, signed integers และ two's complement</p></div>
+      <div class="card"><h4>04 · เข้าใจข้อความ</h4><p>ASCII, Unicode, UTF-8, UTF-16 และการเข้ารหัสภาษาจีน</p></div>
+      <div class="card"><h4>05 · สร้างตรรกะ</h4><p>Boolean algebra, gates, multiplexer, decoder และ adder</p></div>
+      <div class="card"><h4>06 · จัดการข้อมูล</h4><p>Linear/Binary Search และ Selection/Bubble/Insertion/Heap Sort</p></div>
+    </div>
+    <div class="callout">ขอบเขตเนื้อหา: บทเรียนนี้อ้างอิงจากสรุปเอกสารที่แนบมา โดยบางไฟล์มีหน้าไม่ครบตามจำนวนสไลด์ที่ระบุ จึงไม่เติมเนื้อหาส่วนที่ต้นฉบับไม่มีให้เหมือนเป็นเนื้อหาจากเอกสาร</div>
+    <div class="toolbar"><button class="check" onclick="go('problem')">เริ่มเรียนบทที่ 1 →</button><button class="ghost" onclick="go('exam')">ไปแบบทดสอบรวม</button></div>
+  </section>
+
+  <section class="section" id="problem">
+    <div class="eyebrow">MODULE 01</div><h2>การแก้ปัญหาและอัลกอริทึม</h2><p class="lead">ก่อนเขียนโปรแกรม เราต้องเข้าใจปัญหาให้ชัด วางแผน แบ่งงาน และตรวจสอบผลลัพธ์</p><div class="easy">💡 <b>เข้าใจง่าย ๆ:</b> เหมือนการทำอาหารตามสูตร ต้องรู้ก่อนว่าจะทำอะไร มีวัตถุดิบอะไร แล้วทำทีละขั้น<br><b>คำที่ควรรู้:</b> อัลกอริทึม = ขั้นตอนที่ชัดเจนและมีจุดจบ · array = ช่องเก็บของเรียงกันมีหมายเลข · record = แบบฟอร์มหนึ่งใบที่มีหลายช่อง</div>
+    <div class="cards">
+      <article class="card wide"><h3>Polya's Four Steps</h3><div class="diagram"><span class="node">1. Understand</span><span class="arrow">→</span><span class="node">2. Devise a plan</span><span class="arrow">→</span><span class="node">3. Carry out</span><span class="arrow">→</span><span class="node">4. Look back</span></div><ol><li><b>Understand:</b> เรารู้อะไร มีข้อมูลอะไร ต้องการคำตอบแบบไหน และมีกรณีพิเศษหรือไม่</li><li><b>Devise a plan:</b> หาปัญหาคล้ายกันที่เคยแก้ แล้วนำวิธีเดิมมาปรับใช้</li><li><b>Carry out:</b> ลงมือทำตามแผนอย่างเป็นขั้นตอน</li><li><b>Look back:</b> ตรวจว่าคำตอบถูกต้องและตรงกับโจทย์หรือไม่</li></ol><div class="callout good">จุดสำคัญ: อย่าข้าม Look back เพราะการได้คำตอบไม่ได้แปลว่าคำตอบนั้นถูกต้องเสมอ</div></article>
+      <article class="card"><h3>กลยุทธ์หลัก 3 ข้อ</h3><ul><li><b>Ask questions first:</b> ถามก่อนว่ารู้อะไร ข้อมูลใดจำเป็น ผลลัพธ์ควรเป็นอย่างไร และมีกรณีพิเศษอะไร</li><li><b>Do not reinvent the wheel:</b> ใช้วิธีแก้ปัญหาที่มีอยู่แล้วเมื่อเหมาะสม</li><li><b>Divide and conquer:</b> แบ่งปัญหาใหญ่เป็นปัญหาย่อยที่จัดการง่าย</li></ul></article>
+      <article class="card"><h3>Abstraction</h3><p>ซ่อนรายละเอียดที่ไม่จำเป็นในขณะนั้น แล้วมุ่งความสนใจไปที่งานสำคัญในแต่ละระดับ เช่น ขับรถโดยใช้พวงมาลัยได้โดยไม่ต้องรู้วงจรเครื่องยนต์ทั้งหมด</p></article>
+      <article class="card"><h3>Algorithm คืออะไร?</h3><p>ชุดคำสั่งที่ไม่กำกวม ใช้แก้ปัญหาภายในเวลาจำกัดและใช้ข้อมูลจำนวนจำกัด</p><p><span class="tag">Abstract step</span> ยังไม่ระบุรายละเอียดทั้งหมด</p><p><span class="tag">Concrete step</span> ระบุรายละเอียดที่ต้องทำครบถ้วน</p><p>การออกแบบเสร็จเมื่อทุกขั้นตอนเป็น concrete</p></article>
+      <article class="card"><h3>แนวทางออกแบบ</h3><p><b>Top-down design:</b> เริ่มจากงานใหญ่แล้วแบ่งเป็นโมดูลย่อย</p><p><b>Object-oriented:</b> มองข้อมูลและสิ่งต่าง ๆ เป็น objects</p><p><b>Refinement:</b> ปรับรายละเอียดซ้ำ ๆ จากงานหลัก → subtask → module</p><p><b>Control structures:</b> Selection (IF) และ Looping (WHILE)</p></article>
+      <article class="card"><h3>Testing 2 phases</h3><p>ทดสอบทั้งในช่วงพัฒนาอัลกอริทึม และช่วงนำไป implement เป็นโปรแกรมจริง</p></article>
+    </div>
+    <h3>โครงสร้างข้อมูล (Data Structures)</h3>
+    <div class="cards">
+      <article class="card"><h4>Simple type</h4><p>เก็บค่าเดี่ยว เช่น integer, real, char, Boolean</p></article>
+      <article class="card"><h4>Composite type</h4><p>รวมข้อมูลหลายค่าไว้ภายใต้ชื่อเดียว เช่น records และ arrays</p></article>
+      <article class="card"><h4>Record</h4><p>ข้อมูลต่างชนิดกัน (heterogeneous) เข้าถึงด้วยชื่อฟิลด์ เช่น Employee มี name, age, wage</p></article>
+      <article class="card"><h4>Array</h4><p>ข้อมูลชนิดเดียวกัน (homogeneous) เข้าถึงด้วย index เช่น numbers[0] ถึง numbers[4]</p><span class="formula">data[0] ... data[length - 1]</span><p>ต้องติดตาม length counter เพื่อรู้จำนวนสมาชิก</p></article>
+    </div>
+    <div class="callout">จำให้แม่น: Record = heterogeneous + field name ส่วน Array = homogeneous + index</div>
+    <h3>การค้นหาในอัลกอริทึม</h3>
+    <div class="cards">
+      <article class="card"><h4>Unsorted sequential search</h4><span class="formula">position = 0; found = FALSE<br>while position &lt; length AND NOT found:<br>  if data[position] == key: found = TRUE<br>  else: position++</span><p>จบเมื่อพบข้อมูลหรือค้นหาครบทุกตำแหน่ง</p></article>
+      <article class="card"><h4>Sorted sequential search</h4><p>ถ้าข้อมูลเรียงจากน้อยไปมาก และค่าปัจจุบันมากกว่า key สามารถหยุดได้ทันที เพราะค่าที่เหลือจะยิ่งมากขึ้น</p><span class="formula">if data[index] &gt; key → stop</span></article>
+    </div>
+    <div class="quiz" data-quiz="problem"><h3>เช็กความเข้าใจ · บทที่ 1</h3>
+      <div class="q" data-answer="b"><b>1. ขั้นตอนใดของ Polya ใช้ตรวจคำตอบย้อนหลัง?</b><label><input type="radio" name="p1" value="a">Understand</label><label><input type="radio" name="p1" value="b">Look back</label><label><input type="radio" name="p1" value="c">Devise a plan</label></div>
+      <div class="q" data-answer="a"><b>2. Array มีลักษณะอย่างไร?</b><label><input type="radio" name="p2" value="a">สมาชิกชนิดเดียวกัน เข้าถึงด้วย index</label><label><input type="radio" name="p2" value="b">สมาชิกต่างชนิด เข้าถึงด้วยชื่อเท่านั้น</label><label><input type="radio" name="p2" value="c">เก็บได้เพียงค่าเดียว</label></div>
+      <div class="q" data-answer="c"><b>3. การออกแบบอัลกอริทึมสมบูรณ์เมื่อใด?</b><label><input type="radio" name="p3" value="a">เมื่อเริ่มเขียนโค้ด</label><label><input type="radio" name="p3" value="b">เมื่อแบ่งงานเป็นโมดูล</label><label><input type="radio" name="p3" value="c">เมื่อทุกขั้นตอนเป็น concrete</label></div>
+      <button class="check" onclick="grade(this)">ตรวจคำตอบ</button><div class="feedback"></div></div>
+    <div class="toolbar"><button class="ghost" onclick="go('computer')">บทถัดไป: Computer →</button></div>
+  </section>
+
+  <section class="section" id="computer">
+    <div class="eyebrow">MODULE 02</div><h2>พื้นฐานและสถาปัตยกรรมคอมพิวเตอร์</h2><p class="lead">คอมพิวเตอร์รับข้อมูล ประมวลผลตามคำสั่งที่เก็บไว้ และสร้างสารสนเทศออกมา</p><div class="easy">💡 <b>เข้าใจง่าย ๆ:</b> คอมพิวเตอร์เหมือนครัว: CPU คือพ่อครัว RAM คือโต๊ะเตรียมของ ดิสก์คือตู้เก็บของ<br><b>คำที่ควรรู้:</b> CPU = ตัวประมวลผล · register = ที่จดชั่วคราวในมือพ่อครัว · bus = ทางลำเลียงข้อมูล · Fetch–Decode–Execute = หยิบคำสั่ง อ่านให้เข้าใจ แล้วลงมือทำ</div>
+    <div class="cards">
+      <article class="card"><h3>Computer คืออะไร?</h3><p>อุปกรณ์อิเล็กทรอนิกส์ที่รับ data ประมวลผลภายใต้ stored instructions และสร้าง information</p><p><b>Data</b> = ข้อมูลดิบ · <b>Information</b> = ข้อมูลที่ผ่านการประมวลผลจนมีความหมาย</p><p>เป็นทั้ง general-purpose และ programmable</p></article>
+      <article class="card"><h3>Architecture vs Organization</h3><p><b>Architecture:</b> สิ่งที่โปรแกรมเมอร์มองเห็น เช่น instruction set, data types, addressing modes, registers</p><p><b>Organization:</b> วิธีจัดวางและเชื่อมต่อฮาร์ดแวร์ เช่น functional units และการไหลของสัญญาณ</p><div class="callout">หนึ่ง architecture สามารถมีได้หลาย organization</div></article>
+      <article class="card wide"><h3>Von Neumann Machine: 5 หน่วยหลัก</h3><div class="diagram"><span class="node">Input</span><span class="node">Memory</span><span class="node">Control Unit</span><span class="node">ALU</span><span class="node">Output</span></div><ul><li><b>Input / Output:</b> รับและส่งข้อมูล</li><li><b>Memory:</b> เก็บข้อมูลและคำสั่ง</li><li><b>ALU:</b> คำนวณเลขคณิตและตรรกะ</li><li><b>Control Unit (CU):</b> ควบคุมลำดับการทำงานและส่ง control signals</li></ul><p><b>Stored-program concept:</b> คำสั่งและข้อมูลเก็บใน memory เดียวกันในรูป binary จึงเปลี่ยนพฤติกรรมของเครื่องได้ด้วยการเปลี่ยนโปรแกรม โดยไม่ต้องเดินสายใหม่</p></article>
+      <article class="card"><h3>ส่วนประกอบภายใน CPU</h3><ul><li>CU: fetch, decode และควบคุม</li><li>ALU: arithmetic + logic</li><li>Registers: PC, IR, MAR, MDR, accumulator และ general-purpose registers</li></ul></article>
+      <article class="card"><h3>System Bus</h3><ul><li><b>Address bus:</b> ระบุตำแหน่งข้อมูล</li><li><b>Data bus:</b> ขนส่งข้อมูล</li><li><b>Control bus:</b> ส่งสัญญาณควบคุม เช่น read/write</li></ul></article>
+    </div>
+    <h3>Fetch–Decode–Execute Cycle</h3>
+    <div class="diagram"><span class="node">FETCH</span><span class="arrow">→</span><span class="node">DECODE</span><span class="arrow">→</span><span class="node">EXECUTE</span><span class="arrow">↻</span></div>
+    <div class="cards">
+      <article class="card"><h4>1. Fetch</h4><span class="formula">PC → MAR<br>Read memory<br>MDR → IR<br>PC = PC + 1</span><p>ดึงคำสั่งจาก memory มาเก็บใน IR และเลื่อน PC ไปยังคำสั่งถัดไป</p></article>
+      <article class="card"><h4>2. Decode</h4><p>CU อ่านคำสั่งใน IR แยก opcode และ operand ระบุ addressing mode และสร้าง control signals</p></article>
+      <article class="card"><h4>3. Execute</h4><p>ดำเนินการตามคำสั่ง เช่น ALU คำนวณ เก็บผลลัพธ์ และอัปเดต flags ได้แก่ zero, carry, negative, overflow</p></article>
+      <article class="card"><h4>Registers ที่ต้องแยกให้ออก</h4><p><b>PC:</b> address ของคำสั่งถัดไป</p><p><b>IR:</b> คำสั่งปัจจุบัน</p><p><b>MAR:</b> address ที่กำลังเข้าถึง</p><p><b>MDR:</b> ข้อมูลที่อ่านจากหรือเขียนไป memory</p></article>
+    </div>
+    <h3>Memory Hierarchy</h3>
+    <div class="diagram"><span class="node">Registers</span><span class="arrow">↓</span><span class="node">Cache</span><span class="arrow">↓</span><span class="node">RAM</span><span class="arrow">↓</span><span class="node">Disk</span></div>
+    <p class="muted">จากบนลงล่าง: โดยทั่วไปความจุมากขึ้น แต่ความเร็วลดลง</p>
+    <div class="cards">
+      <article class="card"><h4>Volatile memory</h4><p>Registers, cache และ RAM ต้องมีไฟเลี้ยงเพื่อรักษาข้อมูล</p></article>
+      <article class="card"><h4>Non-volatile storage</h4><p>Auxiliary storage และ ROM เก็บข้อมูลได้แม้ปิดเครื่อง ROM มักเก็บ firmware/boot program</p></article>
+      <article class="card"><h4>SRAM</h4><p>ใช้ flip-flops เร็วและแพง เหมาะกับ cache</p></article>
+      <article class="card"><h4>DRAM</h4><p>ใช้ capacitors ต้อง refresh มีความหนาแน่นสูงและราคาถูกกว่า ใช้เป็น main memory</p></article>
+    </div>
+    <div class="callout good">จำ: PC = next instruction, IR = current instruction และลำดับใน Fetch คือ MDR → IR ก่อน PC + 1</div>
+    <div class="quiz" data-quiz="computer"><h3>เช็กความเข้าใจ · บทที่ 2</h3>
+      <div class="q" data-answer="a"><b>1. หน่วยใดทำหน้าที่คำนวณเลขคณิตและตรรกะ?</b><label><input type="radio" name="c1" value="a">ALU</label><label><input type="radio" name="c1" value="b">CU</label><label><input type="radio" name="c1" value="c">MAR</label></div>
+      <div class="q" data-answer="b"><b>2. PC เก็บค่าใด?</b><label><input type="radio" name="c2" value="a">คำสั่งปัจจุบัน</label><label><input type="radio" name="c2" value="b">Address ของคำสั่งถัดไป</label><label><input type="radio" name="c2" value="c">ผลลัพธ์จาก ALU</label></div>
+      <div class="q" data-answer="c"><b>3. SRAM มักใช้ทำอะไร?</b><label><input type="radio" name="c3" value="a">Hard disk</label><label><input type="radio" name="c3" value="b">Main memory</label><label><input type="radio" name="c3" value="c">Cache</label></div>
+      <button class="check" onclick="grade(this)">ตรวจคำตอบ</button><div class="feedback"></div></div>
+    <div class="toolbar"><button class="ghost" onclick="go('number')">บทถัดไป: Number Systems →</button></div>
+  </section>
+
+  <section class="section" id="number">
+    <div class="eyebrow">MODULE 03</div><h2>ระบบเลขและข้อมูลตัวเลข</h2><p class="lead">คอมพิวเตอร์ใช้ binary เพราะวงจรอิเล็กทรอนิกส์ทำงานได้ดีเมื่อแยกสถานะเป็นสองระดับ เช่น low/high</p><div class="easy">💡 <b>เข้าใจง่าย ๆ:</b> คอมพิวเตอร์รู้จักแค่ปิดกับเปิด (0 กับ 1) เหมือนสวิตช์ไฟ ตัวเลขทุกตัวจึงสร้างจากสวิตช์หลายตัว<br><b>คำที่ควรรู้:</b> bit = สวิตช์ 1 ตัว · byte = 8 บิต · base (ฐาน) = มีตัวเลขให้ใช้กี่ตัว</div>
+    <div class="cards">
+      <article class="card"><h3>ทำไมต้อง Binary?</h3><ul><li>ทรานซิสเตอร์ทำหน้าที่คล้ายสวิตช์สองสถานะ</li><li>ทนต่อสัญญาณรบกวน (noise immunity)</li><li>สอดคล้องกับ Boolean algebra</li></ul><p>การมีระดับแรงดันเพียงสองกลุ่มช่วยลดความผิดพลาดเมื่อเทียบกับการแยกหลายระดับ</p></article>
+      <article class="card"><h3>Digit, Base, Weight</h3><p><b>Digit:</b> สัญลักษณ์ที่ใช้แทนค่า</p><p><b>Base:</b> จำนวนสัญลักษณ์ในระบบ</p><p><b>Weight:</b> base ยกกำลังตามตำแหน่ง</p></article>
+    </div>
+    <div class="table-wrap"><table><tr><th>ระบบ</th><th>สัญลักษณ์</th><th>Base / Carry</th><th>การจับกลุ่ม</th></tr><tr><td>Binary</td><td>0–1</td><td>2</td><td>1 bit</td></tr><tr><td>Octal</td><td>0–7</td><td>8</td><td>3 bits</td></tr><tr><td>Decimal</td><td>0–9</td><td>10</td><td>—</td></tr><tr><td>Hexadecimal</td><td>0–9, A–F</td><td>16</td><td>4 bits</td></tr></table></div>
+    <h3>สูตรแปลง Binary · Decimal · Hexadecimal (เริ่มจากศูนย์)</h3>
+<p>ฐาน 10 ใช้ 0–9 ฐาน 2 ใช้ 0 กับ 1 ฐาน 16 ใช้ 0–9 ต่อด้วย A=10, B=11, C=12, D=13, E=14, F=15</p>
+<span class="formula">สูตรหลัก: ค่าฐาน 10 = Σ (ตัวเลข × ฐาน^ตำแหน่ง)<br>ตำแหน่งนับจากขวา เริ่มที่ 0</span>
+<p>ค่าประจำหลักฐาน 2: 128 64 32 16 8 4 2 1 · ฐาน 16: 4096 256 16 1</p><div class="cards"><article class="card"><h4>1) Binary → Decimal</h4><p><b>สูตร/วิธี:</b> คูณแต่ละบิตด้วยค่าประจำหลัก แล้วบวก</p><span class="formula">1010110₂ = 64+0+16+0+4+2+0 = 86</span></article><article class="card"><h4>2) Decimal → Binary</h4><p><b>สูตร/วิธี:</b> หารด้วย 2 จนผลหารเป็น 0 แล้วอ่านเศษจากล่างขึ้นบน</p><span class="formula">86÷2=43 เศษ 0<br>43÷2=21 เศษ 1<br>21÷2=10 เศษ 1<br>10÷2=5 เศษ 0<br>5÷2=2 เศษ 1<br>2÷2=1 เศษ 0<br>1÷2=0 เศษ 1<br>คำตอบ: 1010110₂</span></article><article class="card"><h4>3) Hex → Decimal</h4><p><b>สูตร/วิธี:</b> คูณแต่ละหลักด้วย 16^ตำแหน่ง แล้วบวก</p><span class="formula">2F₁₆ = 2×16 + 15×1 = 47</span></article><article class="card"><h4>4) Decimal → Hex</h4><p><b>สูตร/วิธี:</b> หารด้วย 16 อ่านเศษจากล่างขึ้นบน (เศษ 10–15 เขียนเป็น A–F)</p><span class="formula">200÷16=12 เศษ 8<br>12÷16=0 เศษ 12 (C)<br>คำตอบ: C8₁₆</span></article><article class="card"><h4>5) Binary → Hex</h4><p><b>สูตร/วิธี:</b> จับกลุ่มละ 4 บิตจากขวา เติม 0 ข้างหน้าถ้าไม่ครบ</p><span class="formula">1010110₂ → 0101 0110 → 5 6 → 56₁₆</span></article><article class="card"><h4>6) Hex → Binary</h4><p><b>สูตร/วิธี:</b> แตก 1 หลักเป็น 4 บิต</p><span class="formula">2F₁₆ → 0010 1111 → 101111₂</span></article><article class="card"><h4>ทศนิยม (เสริม)</h4><p><b>สูตร/วิธี:</b> Decimal → ฐานอื่น ให้คูณเศษด้วยฐาน แล้วอ่านส่วนจำนวนเต็มจากบนลงล่าง</p><span class="formula">0.625×2=1.25 → 1<br>0.25×2=0.5 → 0<br>0.5×2=1.0 → 1<br>0.625₁₀ = 0.101₂ = 0.A₁₆</span></article></div><div class="table-wrap"><table><tr><th>Decimal</th><th>Binary</th><th>Hex</th></tr><tr><td>0</td><td>0000</td><td>0</td></tr><tr><td>1</td><td>0001</td><td>1</td></tr><tr><td>2</td><td>0010</td><td>2</td></tr><tr><td>3</td><td>0011</td><td>3</td></tr><tr><td>4</td><td>0100</td><td>4</td></tr><tr><td>5</td><td>0101</td><td>5</td></tr><tr><td>6</td><td>0110</td><td>6</td></tr><tr><td>7</td><td>0111</td><td>7</td></tr><tr><td>8</td><td>1000</td><td>8</td></tr><tr><td>9</td><td>1001</td><td>9</td></tr><tr><td>10</td><td>1010</td><td>A</td></tr><tr><td>11</td><td>1011</td><td>B</td></tr><tr><td>12</td><td>1100</td><td>C</td></tr><tr><td>13</td><td>1101</td><td>D</td></tr><tr><td>14</td><td>1110</td><td>E</td></tr><tr><td>15</td><td>1111</td><td>F</td></tr></table></div>
+<div class="easy"><b>ลองเอง:</b> ใส่เลขฐาน 10 (จำนวนเต็ม)<br><input id="cv" class="search" type="number" min="0" value="86" aria-label="เลขฐานสิบ"><span class="formula" id="cvo" style="white-space:pre-wrap"></span></div>
+<h3>การแปลงฐาน</h3>
+    <div class="cards">
+      <article class="card"><h4>ฐานใด ๆ → Decimal</h4><p>คูณ digit แต่ละหลักด้วย weight แล้วบวกผลรวม</p><span class="formula">(1101.1)₂<br>= 1×8 + 1×4 + 0×2 + 1×1 + 1×0.5<br>= 13.5</span><span class="formula">(35C)₁₆ = 3×256 + 5×16 + 12 = 860</span></article>
+      <article class="card"><h4>Decimal integer → Binary</h4><p>หารด้วย 2 ซ้ำ ๆ จดเศษ แล้วอ่านเศษจากล่างขึ้นบน</p><span class="formula">86₁₀ = 1010110₂<br>ตรวจ: 64 + 16 + 4 + 2 = 86</span></article>
+      <article class="card"><h4>Decimal fraction → Binary</h4><p>คูณเศษด้วย 2 ซ้ำ ๆ บิตที่ได้อ่านจากบนลงล่าง</p><span class="formula">0.1₁₀ = 0.0001100110011...₂</span><p>เศษบางค่าเป็นเลขซ้ำไม่สิ้นสุดใน binary</p></article>
+      <article class="card"><h4>Binary ↔ Octal / Hex</h4><p>Octal จับกลุ่มละ 3 บิต ส่วน Hex จับกลุ่มละ 4 บิต</p><span class="formula">11001111.01111₂ = CF.78₁₆</span><span class="formula">1E4.2A₁₆ = 111100100.00101010₂</span><p>ส่วนจำนวนเต็มจัดกลุ่มจากขวา ส่วนเศษจัดจากซ้าย และเติมศูนย์ได้เมื่อจำเป็น</p></article>
+    </div>
+    <h3>Bits, Bytes และ Addressing</h3>
+    <div class="cards">
+      <article class="card"><h4>หน่วยความจุ</h4><span class="formula">1 KB = 2¹⁰ bytes = 1,024 bytes<br>1 MB = 2²⁰ bytes<br>1 GB = 2³⁰ bytes<br>1 TB = 2⁴⁰ bytes</span></article>
+      <article class="card"><h4>32-bit address</h4><span class="formula">2³² bytes = 4 GiB</span><p>ระบบ address 32 บิตสามารถระบุตำแหน่ง byte ได้ 2³² ตำแหน่ง จึงมีขอบเขต 4 GiB</p></article>
+    </div>
+    <h3>การแทนจำนวนเต็มติดลบ</h3>
+    <div class="cards">
+      <article class="card"><h4>Unsigned</h4><p>n bits เก็บได้ 2ⁿ ค่า ตั้งแต่ 0 ถึง 2ⁿ−1</p><span class="formula">8 bits: 0–255<br>16 bits: 0–65,535</span></article>
+      <article class="card"><h4>Sign-magnitude</h4><p>ใช้บิตหนึ่งแทนเครื่องหมาย มีปัญหา zero สองแบบ (+0 และ −0) และการบวกค่าต่างเครื่องหมายซับซ้อน</p></article>
+      <article class="card"><h4>Ones' complement</h4><p>กลับค่าทุกบิต (0 เป็น 1 และ 1 เป็น 0)</p></article>
+      <article class="card"><h4>Two's complement</h4><p>หาค่าลบโดยกลับทุกบิตแล้วบวก 1</p><span class="formula">-x = invert(x) + 1</span><p>มีศูนย์เพียงค่าเดียว และสำหรับ 8 บิต ช่วงคือ −128 ถึง 127; 10000000₂ = −128</p></article>
+    </div>
+    <div class="callout good">เทคนิค negate แบบเร็ว: มองจากขวา คัดลอกบิตจนถึงและรวม 1 ตัวแรก จากนั้นกลับบิตที่เหลือทางซ้าย</div>
+    <p>Two's complement ช่วยให้การลบทำได้ด้วยวงจรบวก โดยนำค่าตัวที่สองมาหาค่าลบแล้วบวกเข้าไป อย่างไรก็ตามต้องระวัง overflow เมื่อผลลัพธ์เกินช่วงที่จำนวนบิตรองรับ</p>
+    <div class="quiz" data-quiz="number"><h3>เช็กความเข้าใจ · บทที่ 3</h3>
+      <div class="q" data-answer="b"><b>1. เลขฐาน 16 ใช้กี่บิตแทนหนึ่งหลักพอดี?</b><label><input type="radio" name="n1" value="a">2 bits</label><label><input type="radio" name="n1" value="b">4 bits</label><label><input type="radio" name="n1" value="c">8 bits</label></div>
+      <div class="q" data-answer="c"><b>2. 8-bit unsigned เก็บค่าสูงสุดเท่าใด?</b><label><input type="radio" name="n2" value="a">127</label><label><input type="radio" name="n2" value="b">128</label><label><input type="radio" name="n2" value="c">255</label></div>
+      <div class="q" data-answer="a"><b>3. วิธีหา two's complement ของ x คืออะไร?</b><label><input type="radio" name="n3" value="a">Invert bits แล้วบวก 1</label><label><input type="radio" name="n3" value="b">บวก 1 แล้วเลื่อนซ้าย</label><label><input type="radio" name="n3" value="c">กลับเฉพาะบิต sign</label></div>
+      <button class="check" onclick="grade(this)">ตรวจคำตอบ</button><div class="feedback"></div></div>
+    <div class="toolbar"><button class="ghost" onclick="go('text')">บทถัดไป: Text & Characters →</button></div>
+  </section>
+
+  <section class="section" id="text">
+    <div class="eyebrow">MODULE 04</div><h2>ตัวอักษรและการเข้ารหัสข้อความ</h2><p class="lead">ไบต์ไม่ได้บอกความหมายด้วยตัวเอง ต้องมีข้อตกลงว่าเลขแต่ละค่าหมายถึงอักขระใด</p><div class="easy">💡 <b>เข้าใจง่าย ๆ:</b> คอมพิวเตอร์เก็บตัวอักษรเป็นตัวเลข โดยมีตารางตกลงกันไว้ว่าเลขไหนคือตัวไหน เช่น 65 คือ A<br><b>คำที่ควรรู้:</b> encoding = วิธีแปลงตัวอักษรเป็นไบต์ · font = รูปร่างที่แสดงบนจอ ถ้าใช้ตารางผิดจะเห็นตัวอักษรเพี้ยน</div>
+    <div class="cards">
+      <article class="card"><h3>Byte & Character Code</h3><p>ไบต์ <code>0100 0001</code> อาจหมายถึงเลข 65, ตัวอักษร A หรือ opcode ทั้งนี้ขึ้นอยู่กับวิธีตีความ</p><p>Character code ประกอบด้วย <b>THE SET</b> (มีสัญลักษณ์ใดบ้าง) และ <b>THE TABLE</b> (กำหนดตัวเลข/ไบต์ให้แต่ละตัว)</p></article>
+      <article class="card"><h3>คุณสมบัติของ Character Code</h3><ul><li><b>Unambiguous:</b> ไม่กำกวม</li><li><b>Ordered:</b> ตัวเลขหรือตัวอักษรเรียงเป็นช่วง</li><li><b>Extensible:</b> มีพื้นที่เพิ่มอักขระใหม่</li></ul></article>
+      <article class="card wide"><h3>ASCII</h3><p>ASCII ใช้ 7 bits จึงมี 2⁷ = 128 code points และมักเก็บใน 1 byte โดยบิตบนสุดเป็น 0 (ช่วง 00–7F hex)</p><div class="table-wrap"><table><tr><th>ช่วง / ค่า</th><th>ความหมาย</th></tr><tr><td>0–31</td><td>Control codes เช่น 9=Tab, 10=LF, 13=CR, 7=Bell, 4=EOF</td></tr><tr><td>32</td><td>Space</td></tr><tr><td>48–57</td><td>ตัวเลข 0–9</td></tr><tr><td>65–90</td><td>ตัวพิมพ์ใหญ่ A–Z</td></tr><tr><td>97–122</td><td>ตัวพิมพ์เล็ก a–z</td></tr><tr><td>127</td><td>DEL</td></tr></table></div><p><b>สามค่าที่ควรจำ:</b> 48 = '0', 65 = 'A', 97 = 'a'</p><p>ตัวพิมพ์เล็กและใหญ่ต่างกันด้วย bit 5 (ค่า 32) เช่น c = C + 32 และแปลงตัวเลขจาก character ได้ด้วย value = c − '0'</p></article>
+      <article class="card"><h3>ข้อจำกัดของ 7 bits</h3><p>128 ช่องไม่พอสำหรับ accented characters, Greek, Cyrillic และ Chinese จึงมี code pages เพิ่มเติม เช่น Latin-1, CP437 และ Windows-1252</p><p>ถ้าไฟล์ไม่มีข้อมูลระบุ code page โปรแกรมอ่านอาจเดาผิด ทำให้เกิด mojibake</p></article>
+      <article class="card"><h3>Unicode</h3><p>กำหนด code point เช่น U+0041 มีช่วง U+0000–U+10FFFF แบ่งเป็น 17 planes แต่ละ plane มี 65,536 ตำแหน่ง</p><ul><li>Plane 0: BMP — Latin, Greek, Cyrillic, CJK</li><li>Plane 1: SMP — รวม emoji จำนวนมาก</li><li>Plane 2: SIP — CJK หายาก</li><li>Plane 14: special-purpose</li><li>Planes 15–16: private use</li></ul></article>
+      <article class="card wide"><h3>UTF-8: ความยาวแปรผัน 1–4 bytes</h3><div class="table-wrap"><table><tr><th>จำนวนไบต์</th><th>รูปแบบบิต</th><th>ช่วง code point</th></tr><tr><td>1</td><td><code>0xxxxxxx</code></td><td>U+0000–U+007F</td></tr><tr><td>2</td><td><code>110xxxxx 10xxxxxx</code></td><td>U+0080–U+07FF</td></tr><tr><td>3</td><td><code>1110xxxx 10xxxxxx 10xxxxxx</code></td><td>U+0800–U+FFFF</td></tr><tr><td>4</td><td><code>11110xxx</code> + continuation 3 ชุด</td><td>U+10000–U+10FFFF</td></tr></table></div><p>Prefix ใช้บอกความยาว และ continuation byte ขึ้นต้นด้วย 10 ทำให้ decoder รู้ขอบเขตของอักขระ</p><span class="formula">U+4E2D (中) = E4 B8 AD ใน UTF-8</span><p>UTF-8 เป็นที่นิยมบนเว็บเพราะ ASCII เดิมเป็น UTF-8 ที่ถูกต้องอยู่แล้ว</p></article>
+      <article class="card"><h3>UTF-16</h3><p>อักขระใน BMP ใช้ 1 code unit (2 bytes) ส่วน code point ที่อยู่นอก BMP ใช้ surrogate pair 2 units (4 bytes)</p><p>High surrogate: D800–DBFF · Low surrogate: DC00–DFFF</p><p>ต้องกำหนด byte order (big endian/little endian) และอาจใช้ BOM</p><p>บางภาษา/ระบบนับ UTF-16 code units ไม่ใช่จำนวนตัวอักษรที่ผู้ใช้มองเห็น</p></article>
+      <article class="card"><h3>มาตรฐานภาษาจีน</h3><ul><li><b>GB2312 (1980):</b> 6,763 Chinese + 682 symbols ใช้ตาราง 94×94 แบ่ง zone/position</li><li><b>GBK (1995):</b> 21,886 characters ใช้ 1–2 bytes</li><li><b>GB18030:</b> ครอบคลุม Unicode ใช้ 1/2/4 bytes</li><li><b>UTF-8:</b> ใช้แพร่หลายบนเว็บ</li></ul><span class="formula">U+4E2D → GB2312 internal code D6D0H</span><p>รหัสไบต์ของอักขระเดียวกันแตกต่างกันตาม encoding ที่เลือก</p></article>
+      <article class="card"><h3>Character, Glyph, Font</h3><p><b>Character:</b> หน่วยอักขระนามธรรม เช่น U+0041</p><p><b>Glyph:</b> รูปร่างที่นำไปวาด อักขระเดียวมี glyph ได้หลายแบบ</p><p><b>Font:</b> ไฟล์ที่เก็บ glyph เช่น arial.ttf หรือ simsun.ttc</p><p>เปลี่ยน font แล้วรูปร่างพิกเซลเปลี่ยน แต่ byte encoding ไม่เปลี่ยน</p></article>
+      <article class="card"><h3>C String</h3><p>C ไม่มี string type แบบ built-in ทั่วไป แต่ใช้ array ของ char ที่ลงท้ายด้วย null terminator <code>\\0</code> (0x00)</p><span class="formula">char s[4] = {'c','a','t','\\0'};<br>strlen(s) = 3<br>sizeof(s) = 4</span><p>หากไม่มี null terminator ฟังก์ชัน string อาจอ่านเลยขอบเขตไปยังหน่วยความจำถัดไป</p></article>
+    </div>
+    <h3>ขนาดข้อความโดยประมาณจากเอกสาร</h3>
+    <div class="table-wrap"><table><tr><th>ข้อความ</th><th>ASCII</th><th>UTF-8</th><th>GBK</th><th>UTF-16</th></tr><tr><td>Hello, world</td><td>12</td><td>12</td><td>12</td><td>24</td></tr><tr><td>café (4 chars)</td><td>ไม่รองรับใน ASCII มาตรฐาน</td><td>5</td><td>4</td><td>8</td></tr><tr><td>U+4E2D</td><td>ไม่รองรับ</td><td>3</td><td>2</td><td>2</td></tr><tr><td>emoji</td><td>ไม่รองรับ</td><td>4</td><td>ไม่รองรับ</td><td>4</td></tr></table></div>
+    <div class="callout">จำนวน characters ไม่จำเป็นต้องเท่ากับจำนวน bytes — อย่าสับสนระหว่าง code point, code unit, glyph และ byte</div>
+    <div class="quiz" data-quiz="text"><h3>เช็กความเข้าใจ · บทที่ 4</h3>
+      <div class="q" data-answer="c"><b>1. ASCII มาตรฐานใช้กี่บิต?</b><label><input type="radio" name="t1" value="a">6</label><label><input type="radio" name="t1" value="b">8</label><label><input type="radio" name="t1" value="c">7</label></div>
+      <div class="q" data-answer="a"><b>2. U+4E2D ใน UTF-8 ใช้กี่ bytes?</b><label><input type="radio" name="t2" value="a">3</label><label><input type="radio" name="t2" value="b">2</label><label><input type="radio" name="t2" value="c">4</label></div>
+      <div class="q" data-answer="b"><b>3. Null terminator ของ C string คืออะไร?</b><label><input type="radio" name="t3" value="a">ช่องว่าง</label><label><input type="radio" name="t3" value="b">\\0</label><label><input type="radio" name="t3" value="c">\\n</label></div>
+      <button class="check" onclick="grade(this)">ตรวจคำตอบ</button><div class="feedback"></div></div>
+    <div class="toolbar"><button class="ghost" onclick="go('logic')">บทถัดไป: Logic Gates →</button></div>
+  </section>
+
+  <section class="section" id="logic">
+    <div class="eyebrow">MODULE 05</div><h2>ประตูตรรกะและวงจร (Logic Gates & Circuits)</h2><p class="lead">วงจรดิจิทัลใช้แรงดันแทน 0 และ 1 และใช้ gate ดำเนินการตาม Boolean algebra</p><div class="easy">💡 <b>เข้าใจง่าย ๆ:</b> เกตคือสวิตช์ที่ตัดสินใจ: AND ต้องครบทุกเงื่อนไข OR ขอแค่ข้อเดียว NOT คือกลับคำตอบ<br><b>คำที่ควรรู้:</b> 1 = จริงหรือเปิด · 0 = เท็จหรือปิด · truth table = ตารางไล่ทุกกรณี · adder = วงจรบวกเลข</div>
+    <div class="cards">
+      <article class="card"><h3>Bits & Voltage</h3><p>ทรานซิสเตอร์ทำหน้าที่คล้ายสวิตช์ควบคุมแรงดัน มีสถานะ low/high การใช้สองสถานะช่วยให้ทน noise ได้ดีกว่าการแบ่งหลายระดับ</p><p>สาย n เส้นสร้างรูปแบบได้ 2ⁿ แบบ เช่น 1 เส้น = 2, 4 เส้น = 16, 8 เส้น = 256</p></article>
+      <article class="card"><h3>Boolean Algebra</h3><p>มี operation พื้นฐาน 3 แบบ:</p><span class="formula">AND = A · B<br>OR = A + B<br>NOT = A'</span><p>Boolean algebra พัฒนาโดย George Boole (1854)</p></article>
+    </div>
+    <h3>Truth Table ของ AND, OR, NOT</h3>
+    <div class="table-wrap"><table><tr><th>A</th><th>B</th><th>A AND B</th><th>A OR B</th><th>NOT A</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table></div>
+    <h3>Six Basic Gates</h3>
+    <div class="cards">
+      <article class="card"><h4>AND</h4><span class="formula">Y = A · B</span><p>ผลลัพธ์เป็น 1 เมื่อทุก input เป็น 1 เปรียบเหมือนต้องมีกุญแจและรหัสผ่านพร้อมกัน</p></article>
+      <article class="card"><h4>OR</h4><span class="formula">Y = A + B</span><p>ผลลัพธ์เป็น 1 เมื่อมี input อย่างน้อยหนึ่งตัวเป็น 1 เป็น inclusive OR</p></article>
+      <article class="card"><h4>NOT</h4><span class="formula">Y = A'</span><p>กลับค่าจาก 0 เป็น 1 หรือจาก 1 เป็น 0 วงกลมเล็กใน diagram มักหมายถึง inversion</p></article>
+      <article class="card"><h4>NAND</h4><span class="formula">Y = (A · B)'</span><p>ตรงข้าม AND ให้ 0 เฉพาะเมื่อ input ทั้งคู่เป็น 1 เป็น universal gate เพราะสร้าง gate อื่นได้</p></article>
+      <article class="card"><h4>NOR</h4><span class="formula">Y = (A + B)'</span><p>ตรงข้าม OR ให้ 1 เฉพาะเมื่อ input ทั้งคู่เป็น 0</p></article>
+      <article class="card"><h4>XOR</h4><span class="formula">Y = A'B + AB'</span><p>ให้ 1 เมื่อ input แตกต่างกัน ใช้สร้าง sum bit ใน adder</p></article>
+    </div>
+    <div class="callout good">De Morgan's Laws: (A·B)' = A' + B' และ (A+B)' = A'·B'</div>
+    <h3>Combinational vs Sequential</h3>
+    <div class="cards">
+      <article class="card"><h4>Combinational circuit</h4><p>เอาต์พุตขึ้นกับอินพุตปัจจุบันเท่านั้น ไม่มี memory</p><p>วิธีออกแบบ: 1) เขียน truth table 2) เขียน Boolean expression จากแถวที่ output=1 3) ลดรูปและวาด gate</p></article>
+      <article class="card"><h4>Sequential circuit</h4><p>มีการป้อน output กลับหรือมีองค์ประกอบเก็บสถานะ จึงมีความจำและผลลัพธ์ขึ้นกับสถานะก่อนหน้าด้วย</p></article>
+    </div>
+    <h3>วงจรสำคัญในคอมพิวเตอร์</h3>
+    <div class="cards">
+      <article class="card"><h4>Decoder 2-to-4</h4><p>รับ binary code 2 บิต แล้วเปิด output line หนึ่งเส้นจาก 4 เส้น (one-hot) ใช้เลือก memory chip หรือ register</p></article>
+      <article class="card"><h4>Multiplexer 2-to-1</h4><span class="formula">Y = S·B + S'·A</span><p>ทำหน้าที่เหมือนสวิตช์เลือกข้อมูล: S=0 เลือก A และ S=1 เลือก B พบได้ในเส้นทางข้อมูลของ CPU</p></article>
+      <article class="card"><h4>Half Adder</h4><span class="formula">S = A XOR B<br>C = A AND B</span><p>รับ input 2 ตัว ไม่มี carry-in ใช้กับคอลัมน์ขวาสุดของการบวก</p></article>
+      <article class="card"><h4>Full Adder</h4><span class="formula">S = A XOR B XOR Cin<br>Cout = AB + Cin(A XOR B)</span><p>รับ A, B และ carry-in สร้างได้จาก half adders 2 ตัวและ OR 1 ตัว</p></article>
+      <article class="card wide"><h4>4-bit Ripple Carry Adder</h4><p>นำ full adder 4 ตัวมาต่อกัน โดย Cout ของ stage หนึ่งส่งเป็น Cin ของ stage ถัดไป ใช้ขยายเป็น 8/32/64 บิตได้</p><div class="diagram"><span class="node">FA bit 0</span><span class="arrow">Cout →</span><span class="node">FA bit 1</span><span class="arrow">→</span><span class="node">FA bit 2</span><span class="arrow">→</span><span class="node">FA bit 3</span></div><p>ข้อจำกัดคือ carry ต้องไหลผ่านทีละ stage ทำให้บิตบนสุดต้องรอผลจากบิตล่าง ๆ</p></article>
+    </div>
+    <div class="quiz" data-quiz="logic"><h3>เช็กความเข้าใจ · บทที่ 5</h3>
+      <div class="q" data-answer="b"><b>1. NAND ให้ผลลัพธ์ 0 ในกรณีใด?</b><label><input type="radio" name="l1" value="a">A=0, B=0</label><label><input type="radio" name="l1" value="b">A=1, B=1</label><label><input type="radio" name="l1" value="c">A=1, B=0</label></div>
+      <div class="q" data-answer="a"><b>2. XOR ให้ผลลัพธ์ 1 เมื่อใด?</b><label><input type="radio" name="l2" value="a">อินพุตแตกต่างกัน</label><label><input type="radio" name="l2" value="b">อินพุตเหมือนกัน</label><label><input type="radio" name="l2" value="c">อินพุตเป็น 0 ทั้งคู่</label></div>
+      <div class="q" data-answer="c"><b>3. Half adder มี input กี่ตัว?</b><label><input type="radio" name="l3" value="a">1</label><label><input type="radio" name="l3" value="b">3</label><label><input type="radio" name="l3" value="c">2</label></div>
+      <button class="check" onclick="grade(this)">ตรวจคำตอบ</button><div class="feedback"></div></div>
+    <div class="toolbar"><button class="ghost" onclick="go('searchsort')">บทถัดไป: Searching & Sorting →</button></div>
+  </section>
+
+  <section class="section" id="searchsort">
+    <div class="eyebrow">MODULE 06</div><h2>การค้นหาและการเรียงลำดับ</h2><p class="lead">Searching ใช้หาตำแหน่งของข้อมูล ส่วน Sorting จัดข้อมูลให้อยู่ในลำดับที่ต้องการ ทั้งสองเรื่องวัดประสิทธิภาพด้วยจำนวน comparisons และเวลาในการทำงาน</p><div class="easy">💡 <b>เข้าใจง่าย ๆ:</b> Searching คือการหาชื่อในสมุด Sorting คือการจัดไพ่ในมือให้เรียง<br><b>คำที่ควรรู้:</b> Linear = เปิดดูทีละหน้า · Binary = เปิดกลางเล่มแล้วตัดทิ้งครึ่งหนึ่ง (ต้องเรียงก่อน) · O(n) = บอกว่างานโตเร็วแค่ไหนเมื่อข้อมูลมากขึ้น</div>
+    <div class="cards">
+      <article class="card"><h3>Searching Problem</h3><p>กำหนด X แล้วคืน index ของ X หากพบ มิฉะนั้นคืน <code>NOT_FOUND (-1)</code> สมมติว่าไม่มีข้อมูลซ้ำ</p><p>ต้องวิเคราะห์ทั้ง <b>successful</b> และ <b>unsuccessful search</b> เพราะจำนวน comparisons อาจต่างกัน</p></article>
+      <article class="card"><h3>Linear Search</h3><p>ตรวจข้อมูลจากตำแหน่งแรกไปทีละตัวจนพบหรือครบทั้งหมด</p><span class="formula">Successful: Best = 1, Worst = N<br>Unsuccessful: Best = Worst = N<br>Time: O(n)</span><p>ใช้กับ array ที่ไม่เรียงลำดับได้</p></article>
+      <article class="card"><h3>Binary Search</h3><p>ต้องใช้กับ array ที่เรียงลำดับแล้วเท่านั้น ตรวจค่ากลางและตัดครึ่งพื้นที่ค้นหาทุกครั้ง</p><span class="formula">low = 0; high = N - 1<br>mid = floor((low + high) / 2)<br>if a[mid] &lt; key: low = mid + 1<br>if a[mid] &gt; key: high = mid - 1</span><p>หยุดเมื่อพบ key หรือ low &gt; high</p><span class="formula">Best = 1, Worst ≈ log₂N<br>Time: O(log n)</span></article>
+      <article class="card"><h3>ทำไม Binary Search เป็น log₂N?</h3><span class="formula">หลัง K comparisons เหลือ N / 2ᴷ<br>เมื่อเหลือ 1: N / 2ᴷ = 1<br>N = 2ᴷ<br>K = log₂N</span><p>ตัวอย่าง 1,024 รายการ ใช้สูงสุดประมาณ 10 ขั้นในแบบจำลองการนับนี้</p></article>
+    </div>
+    <h3>เปรียบเทียบจำนวน comparisons</h3>
+    <div class="table-wrap"><table><tr><th>N</th><th>Linear Search (worst)</th><th>Binary Search (ประมาณ log₂N)</th></tr><tr><td>10</td><td>10</td><td>4</td></tr><tr><td>100</td><td>100</td><td>7</td></tr><tr><td>1,000</td><td>1,000</td><td>10</td></tr><tr><td>10,000</td><td>10,000</td><td>14</td></tr></table></div>
+    <div class="callout">Binary Search เร็วกว่าเมื่อข้อมูล sorted แล้ว แต่การ sort ข้อมูลก็มีต้นทุนของตัวเอง</div>
+    <h3>Sorting: แนวคิดและเกณฑ์ประเมิน</h3>
+    <div class="cards">
+      <article class="card"><h4>Sorting problem</h4><p>จัด records R₁...Rₙ ตาม sort key K ให้ได้ลำดับ K₁' ≤ K₂' ≤ ... ≤ Kₙ'</p><p>Sort key อาจเป็นชื่อ จำนวนเต็ม หรือหลายฟิลด์</p></article>
+      <article class="card"><h4>ทำไมต้อง sort?</h4><ul><li>ช่วยให้ค้นหาด้วย binary search ได้</li><li>ทำให้ผลลัพธ์อ่านง่าย</li><li>เป็น prerequisite ของอัลกอริทึมอื่น</li></ul></article>
+      <article class="card wide"><h4>4 เกณฑ์ประเมินอัลกอริทึม</h4><ol><li><b>Time complexity:</b> comparisons และ moves ใน best/worst/average case</li><li><b>Space complexity:</b> ใช้หน่วยความจำเพิ่มเท่าใด; in-place ใช้ extra space คงที่</li><li><b>Stability:</b> ถ้า key เท่ากัน ลำดับเดิมยังคงอยู่หรือไม่</li><li><b>Process traits:</b> ส่วนที่ยังไม่เรียงลดลงอย่างไร หยุดก่อนกำหนดได้หรือไม่ และใช้ linked storage ได้หรือไม่</li></ol><p>Comparison-based sorting มี lower bound Ω(n log n) โดยทั่วไป</p></article>
+    </div>
+    <h3>อัลกอริทึม Sorting 4 แบบ</h3>
+    <div class="cards">
+      <article class="card"><h4>Selection Sort</h4><p>หา smallest ในส่วนที่ยังไม่เรียง แล้ว swap ไปไว้ตำแหน่งแรกของส่วนนั้น ทำซ้ำจนจบ</p><span class="formula">Comparisons = n(n−1)/2<br>Time: O(n²)<br>Exchanges: n−1</span><p>หนึ่ง pass มี exchange อย่างมากหนึ่งครั้งที่ท้าย pass; ไม่ stable และ non-adaptive (best/worst/average เป็น O(n²))</p></article>
+      <article class="card"><h4>Bubble Sort</h4><p>เปรียบเทียบสมาชิกที่อยู่ติดกัน ถ้าผิดลำดับให้ swap ค่ามากที่สุดจะค่อย ๆ เคลื่อนไปท้ายรายการ</p><span class="formula">Worst: n(n−1)/2 = O(n²)<br>Best with early exit: O(n)</span><p>ถ้า pass ใดไม่มี exchange แปลว่าเรียงแล้ว หยุดได้ เป็น stable sort แต่จำนวน swap อาจสูงถึง n(n−1)/2</p></article>
+      <article class="card"><h4>Insertion Sort</h4><p>ถือสมาชิกแรกเป็น sorted prefix ดึงสมาชิกถัดไปมาเทียบ แล้ว shift ค่าที่ใหญ่กว่าไปทางขวา ก่อน insert ลงตำแหน่งที่ถูกต้อง</p><span class="formula">Best: n−1 comparisons = O(n)<br>Worst: n(n−1)/2 = O(n²)<br>Average: ~n²/4 = O(n²)</span><p>Stable, ทำงานทีละรายการ (online) เหมาะกับข้อมูลขนาดเล็กหรือเกือบเรียงแล้ว</p></article>
+      <article class="card"><h4>Heapsort</h4><p>ใช้ heap ซึ่งเป็น complete binary tree และ implement ด้วย array ได้</p><ul><li><b>Structural:</b> N nodes อยู่ในตำแหน่ง 0...N−1</li><li><b>Value relationship:</b> ใน max-heap parent มีค่ามากกว่าหรือเท่ากับ children</li></ul><p>Root จึงเป็นค่าสูงสุด</p><span class="formula">Performance ≈ 1.5N log₂N (ตามเอกสาร)</span></article>
+    </div>
+    <h3>Heap Sort: 2 phases</h3>
+    <div class="cards">
+      <article class="card"><h4>1. Construction phase</h4><p>สร้าง heap จาก N elements โดยเริ่ม rebuild จาก index ⌊(N−2)/2⌋ ย้อนกลับไปถึง 0</p></article>
+      <article class="card"><h4>2. Extraction phase</h4><p>นำ root (ค่าสูงสุด) ออก สลับกับสมาชิกท้าย heap แล้ว rebuild heap ที่เล็กลงหนึ่งตำแหน่ง ทำซ้ำ</p></article>
+    </div>
+    <h3>Insertion Sort: Pseudocode แนวคิด</h3>
+    <span class="formula">for i = 1 to n-1:<br>  key = A[i]<br>  shift larger items in sorted prefix one position right<br>  insert key into the open position</span>
+    <h3>Selection Sort: Pseudocode แนวคิด</h3>
+    <span class="formula">for i = 0 to n-2:<br>  k = i<br>  for j = i+1 to n-1:<br>    if A[j] &lt; A[k]: k = j<br>  if k != i: swap(A[i], A[k])</span>
+    <div class="callout good">จุดจำก่อนสอบ: Selection = 1 exchange ต่อ pass; Bubble = adjacent swaps + early exit; Insertion = sorted prefix; Heapsort = max-heap + construction/extraction</div>
+    <div class="quiz" data-quiz="searchsort"><h3>เช็กความเข้าใจ · บทที่ 6</h3>
+      <div class="q" data-answer="a"><b>1. Unsuccessful linear search ใน array ขนาด N ใช้กี่ comparisons?</b><label><input type="radio" name="s1" value="a">N</label><label><input type="radio" name="s1" value="b">log₂N</label><label><input type="radio" name="s1" value="c">1</label></div>
+      <div class="q" data-answer="c"><b>2. เงื่อนไขสำคัญของ Binary Search คืออะไร?</b><label><input type="radio" name="s2" value="a">ข้อมูลต้องเป็น integer เท่านั้น</label><label><input type="radio" name="s2" value="b">ข้อมูลต้องไม่มีค่าติดลบ</label><label><input type="radio" name="s2" value="c">Array ต้องเรียงลำดับแล้ว</label></div>
+      <div class="q" data-answer="b"><b>3. Bubble Sort หยุดก่อนกำหนดได้เมื่อใด?</b><label><input type="radio" name="s3" value="a">เมื่อ swap ครบ N ครั้ง</label><label><input type="radio" name="s3" value="b">เมื่อ pass หนึ่งไม่มี exchange</label><label><input type="radio" name="s3" value="c">เมื่อเจอค่ามากที่สุด</label></div>
+      <div class="q" data-answer="a"><b>4. Selection Sort ทำ exchange กี่ครั้งต่อ pass?</b><label><input type="radio" name="s4" value="a">อย่างมากหนึ่งครั้ง</label><label><input type="radio" name="s4" value="b">ทุกคู่ที่เปรียบเทียบ</label><label><input type="radio" name="s4" value="c">ไม่มีวัน exchange</label></div>
+      <button class="check" onclick="grade(this)">ตรวจคำตอบ</button><div class="feedback"></div></div>
+    <div class="toolbar"><button class="ghost" onclick="go('university')">บทถัดไป: University Basics →</button></div>
+  </section>
+
+  <section class="section" id="university">
+    <div class="eyebrow">MODULE 07</div><h2>University Computer Basics</h2><p class="lead">ภาพรวมรายวิชาและพัฒนาการของคอมพิวเตอร์จากเอกสาร University Computer Basics</p><div class="easy">💡 <b>เข้าใจง่าย ๆ:</b> บทนี้คือแผนที่รายวิชาและภาพรวมว่าคอมพิวเตอร์พัฒนามาอย่างไร<br><b>คำที่ควรรู้:</b> hardware = ส่วนที่จับต้องได้ · software = คำสั่งที่สั่งให้เครื่องทำงาน</div>
+    <div class="cards">
+      <article class="card"><h3>ข้อมูลรายวิชา</h3><p><b>Course:</b> 100514M004.01</p><p>32 ชั่วโมง (lecture 16 + lab 16), 2 หน่วยกิต, 8 สัปดาห์ (W10–W17), 4 ชั่วโมงต่อสัปดาห์</p><p>5 hands-on tasks: Word, Excel, PowerPoint; final exam เป็น open book</p></article>
+      <article class="card"><h3>การประเมินผล</h3><ul><li>Attendance 10%</li><li>Homework 20%</li><li>Computer quizzes / lab tasks 20%</li><li>Final exam 50%</li></ul><p>เอกสารระบุให้ส่ง lab เป็น <code>StudentID_Name.docx</code> และเก็บ raw files จนจบเทอม</p></article>
+      <article class="card wide"><h3>ขอบเขต 4 Modules</h3><div class="table-wrap"><table><tr><th>Module</th><th>หัวข้อ</th><th>ชั่วโมง</th></tr><tr><td>1</td><td>Computer Systems</td><td>4</td></tr><tr><td>2</td><td>Data & Arithmetic</td><td>4</td></tr><tr><td>3</td><td>Multi-Level Memory</td><td>2</td></tr><tr><td>4</td><td>CPU & Programming</td><td>6</td></tr><tr><td>Lab</td><td>ปฏิบัติการ</td><td>16</td></tr></table></div></article>
+    </div>
+    <h3>วิวัฒนาการคอมพิวเตอร์ 5 generations</h3>
+    <div class="table-wrap"><table><tr><th>Generation</th><th>ช่วงปี</th><th>เทคโนโลยี</th><th>ขนาดโดยประมาณ</th><th>ซอฟต์แวร์</th></tr><tr><td>1</td><td>1946–1957</td><td>Vacuum tube</td><td>ทั้งห้อง</td><td>Machine code</td></tr><tr><td>2</td><td>1958–1963</td><td>Transistor</td><td>ตู้</td><td>Assembly, Fortran</td></tr><tr><td>3</td><td>1964–1970</td><td>Integrated circuit</td><td>โต๊ะ</td><td>OS, COBOL</td></tr><tr><td>4</td><td>1971–ปัจจุบัน</td><td>Microprocessor</td><td>ฝ่ามือ</td><td>Windows, Office</td></tr><tr><td>5</td><td>2010s–today</td><td>AI and multicore</td><td>—</td><td>—</td></tr></table></div>
+    <div class="cards">
+      <article class="card"><h4>ENIAC</h4><p>เริ่มใช้งานในปี 1946 มี vacuum tubes ประมาณ 18,000 หลอด และทำการบวกได้ราว 5,000 ครั้งต่อวินาทีตามเอกสาร</p></article>
+      <article class="card"><h4>Intel 4004</h4><p>เป็นตัวอย่างสำคัญของ CPU ที่รวมอยู่บนชิปเดียว</p></article>
+      <article class="card"><h4>Moore's Law</h4><p>ปี 1965 Gordon Moore คาดการณ์ว่าจำนวน transistor บนชิปจะเพิ่มเป็นสองเท่าประมาณทุก 2 ปี (ตามเอกสารชุดนี้) เป็นการ doubling ไม่ใช่เพิ่มจำนวนคงที่</p></article>
+      <article class="card"><h4>Supercomputer & Parallelism</h4><p>ใช้โปรเซสเซอร์จำนวนมากทำงานร่วมกัน และต้องมีซอฟต์แวร์แบ่งงานให้ประมวลผลแบบขนาน</p></article>
+    </div>
+    <h3>การเปลี่ยนผ่านของเทคโนโลยี</h3>
+    <div class="diagram"><span class="node">Mainframe<br>1950s–70s</span><span class="arrow">→</span><span class="node">PC<br>1980s</span><span class="arrow">→</span><span class="node">Internet<br>1990s</span><span class="arrow">→</span><span class="node">Mobile / Cloud<br>2010s</span><span class="arrow">→</span><span class="node">AI<br>2020s</span></div>
+    <h3>Hardware + Software</h3>
+    <div class="cards">
+      <article class="card"><h4>Hardware</h4><p>CPU (CU + ALU), main memory & cache, I/O devices, bus และ motherboard</p></article>
+      <article class="card"><h4>Software</h4><p>System software (OS, drivers), application (Office), utilities (antivirus, backup) และ programming tools (compilers)</p></article>
+      <article class="card wide"><h4>Software layers</h4><div class="diagram"><span class="node">Application</span><span class="arrow">↓</span><span class="node">System Software</span><span class="arrow">↓</span><span class="node">Hardware</span></div><p>แต่ละชั้นช่วยซ่อนรายละเอียดของชั้นล่าง ผู้ใช้จึงทำงานกับคอมพิวเตอร์ได้โดยไม่จำเป็นต้องควบคุมฮาร์ดแวร์โดยตรง</p></article>
+    </div>
+    <h3>ตัวอย่าง instruction cycle แบบ 4 จังหวะ</h3>
+    <div class="table-wrap"><table><tr><th>Address</th><th>Instruction</th><th>ความหมาย</th></tr><tr><td>00</td><td>LOAD R1,[20]</td><td>โหลดข้อมูลจาก memory[20] ไป R1</td></tr><tr><td>01</td><td>ADD R1,[21]</td><td>บวก memory[21] เข้ากับ R1</td></tr><tr><td>02</td><td>STORE R1,[22]</td><td>เก็บ R1 ลง memory[22]</td></tr><tr><td>03</td><td>HALT</td><td>หยุดทำงาน</td></tr></table></div>
+    <div class="cards">
+      <article class="card"><h4>Fetch</h4><span class="formula">IR ← Mem[PC]; PC ← PC+1</span></article>
+      <article class="card"><h4>Decode</h4><p>แยก opcode และ operands เช่น ADD, R1, [21]</p></article>
+      <article class="card"><h4>Execute</h4><span class="formula">R1 ← R1 + Mem[21]<br>7 + 8 = 15</span></article>
+      <article class="card"><h4>Write-back</h4><span class="formula">Mem[22] ← R1</span></article>
+    </div>
+    <div class="callout">เอกสารระบุ clock 3 GHz เป็นตัวอย่างการทำงาน 3 พันล้าน cycles ต่อวินาที (ไม่ใช่หมายความว่าทุกคำสั่งจบในหนึ่ง cycle เสมอ)</div>
+    <div class="toolbar"><button class="ghost" onclick="go('pc')">บทถัดไป: PC Technology →</button></div>
+  </section>
+
+  <section class="section" id="pc">
+    <div class="eyebrow">MODULE 08</div><h2>PC Technology 第1讲</h2><p class="lead">บทเรียนจากเอกสารภาษาจีนเรื่องพื้นฐานการประยุกต์ใช้คอมพิวเตอร์ (计算机应用的基础知识) สรุปและอธิบายเป็นภาษาไทย</p><div class="easy">💡 <b>เข้าใจง่าย ๆ:</b> บทนี้มองเครื่อง PC ว่าประกอบด้วยอะไร และวัดว่าดีแค่ไหนอย่างไร<br><b>คำที่ควรรู้:</b> ระบบปฏิบัติการ (OS) = ผู้จัดการเครื่อง · โปรแกรมประยุกต์ = โปรแกรมที่เราใช้ทำงาน</div>
+    <div class="callout">เอกสารต้นฉบับมีเนื้อหาถึงหน้า 20 และระบุหัวข้อหลัก 5 ด้าน ได้แก่ พัฒนาการ/การประยุกต์/องค์ประกอบ, เลขฐานสองและการคำนวณ, ตัวอักษร/สัญลักษณ์, ภาพ/เสียง/วิดีโอ และเครือข่าย เนื้อหาที่ปรากฏในไฟล์ครอบคลุมบางส่วนของบทที่ 1 เท่านั้น</div>
+    <div class="cards">
+      <article class="card"><h3>พัฒนาการคอมพิวเตอร์</h3><p><b>ENIAC:</b> ปี 1946 ที่ University of Pennsylvania สหรัฐอเมริกา</p><p><b>冯·诺依曼 (John von Neumann):</b> บุคคลสำคัญด้านแนวคิด stored-program</p><ol><li>1946–1957 电子管 — vacuum tube</li><li>1958–1964 晶体管 — transistor</li><li>1965–1970 中/小规模集成电路 — IC</li><li>1971– 大规模/超大规模集成电路 — VLSI</li></ol></article>
+      <article class="card"><h3>แนวโน้มและกฎของ Moore</h3><p>เอกสารภาษาจีนระบุ Moore's Law ว่าทุกประมาณ 1.5 ปีมีจำนวน transistor เพิ่มเป็นสองเท่า (ต่างจากเอกสารอังกฤษอีกชุดที่ระบุประมาณ 2 ปี)</p><p>แนวโน้มอื่น: ขนาดเล็กลง ราคาลดลง มัลติมีเดียเพิ่มขึ้น และคอมพิวเตอร์เชื่อมโยงกับโทรคมนาคม</p></article>
+      <article class="card wide"><h3>ประเภทของคอมพิวเตอร์ 5 ประเภท</h3><div class="table-wrap"><table><tr><th>ภาษาจีน</th><th>ประเภท</th><th>คำอธิบาย</th></tr><tr><td>巨型</td><td>Supercomputer</td><td>ประมวลผลสมรรถนะสูง</td></tr><tr><td>大型</td><td>Mainframe</td><td>รองรับงานและผู้ใช้จำนวนมาก</td></tr><tr><td>小型</td><td>Minicomputer</td><td>ตัวอย่างแบรนด์ IBM / HP / SUN</td></tr><tr><td>个人</td><td>Personal Computer</td><td>คอมพิวเตอร์ส่วนบุคคล</td></tr><tr><td>嵌入式</td><td>Embedded Computer</td><td>ฝังอยู่ในอุปกรณ์อื่น</td></tr></table></div></article>
+      <article class="card"><h3>องค์ประกอบ PC 5 ส่วน</h3><ul><li>CPU</li><li>内存 — internal/external memory</li><li>输入 — input</li><li>输出 — output</li><li>总线 — bus</li></ul></article>
+      <article class="card"><h3>Memory hierarchy</h3><div class="diagram"><span class="node">ALU / Registers</span><span class="arrow">↓</span><span class="node">Cache</span><span class="arrow">↓</span><span class="node">Main memory (DRAM)</span><span class="arrow">↓</span><span class="node">Auxiliary storage</span><span class="arrow">↓</span><span class="node">Backup storage</span></div><p>ตัวอย่าง auxiliary: floppy disk, hard disk, optical disc; backup: tape library และ optical disc library</p></article>
+      <article class="card"><h3>พารามิเตอร์ประสิทธิภาพ</h3><ul><li>CPU: MIPS (fixed-point), MFLOPS (floating-point)</li><li>Memory: capacity, access cycle</li><li>Storage: hard disk</li><li>Bus rate</li><li>Reliability: MTBF, MTTR, Availability</li></ul><p>1 byte = 8 bits</p></article>
+      <article class="card wide"><h3>ซอฟต์แวร์ระบบและซอฟต์แวร์ประยุกต์</h3><p><b>系统软件 (System software):</b> OS เช่น Windows, Linux, Unix/Solaris, AIX, NetWare; language processors และ utilities</p><p><b>应用软件 (Application software):</b> WPS, Excel, Photoshop, QQ/FreeCall, SPSS/SAS</p><div class="diagram"><span class="node">Hardware 硬件</span><span class="arrow">→</span><span class="node">Operating System 操作系统</span><span class="arrow">→</span><span class="node">Language / Network / Utilities / DBMS</span><span class="arrow">→</span><span class="node">Application 应用软件</span><span class="arrow">→</span><span class="node">User</span></div></article>
+      <article class="card wide"><h3>คอมพิวเตอร์กับอุตสาหกรรมปิโตรเลียม</h3><div class="table-wrap"><table><tr><th>ปี</th><th>พัฒนาการ</th></tr><tr><td>1973</td><td>ศูนย์ประมวลผล seismic แห่งแรก (150 computers ตามเอกสาร)</td></tr><tr><td>1977</td><td>นำเข้า CGG จากฝรั่งเศส</td></tr><tr><td>1987</td><td>银河 (Yinhe) supercomputer และระบบ seismic จีน</td></tr><tr><td>2002</td><td>IBM/Dell PC Cluster (Linux) และ Sugon PC Cluster</td></tr><tr><td>2005</td><td>GeoEast ระบบประมวลผล/ตีความแบบบูรณาการ</td></tr></table></div><p>ตัวอย่างซอฟต์แวร์เก็บข้อมูล: Green Mountain, OMNI, CGG, PGS, Paradigm, 克浪 KLSeis</p><p>ตัวอย่างซอฟต์แวร์ประมวลผล: Omega, ProMax, GeoCluster, Jansor, focus/GeoDepth, GRISYS → GeoEast</p></article>
+    </div>
+    <div class="callout good">ข้อควรจำ: เอกสารจีนให้ช่วงปีและอัตราการเพิ่มของ Moore's Law ต่างจากเอกสารภาษาอังกฤษ จึงควรจำตามแหล่งเอกสารที่อาจารย์ใช้ในแต่ละบท</div>
+    <div class="toolbar"><button class="ghost" onclick="go('glossary')">ไปคลังคำศัพท์ →</button></div>
+  </section>
+
+  <section class="section" id="glossary">
+    <div class="eyebrow">REFERENCE</div><h2>คลังคำศัพท์สำคัญ</h2><p class="lead">รวมคำศัพท์ที่พบซ้ำในบทเรียน ใช้ค้นหาทบทวนก่อนสอบได้</p>
+    <input class="search" id="glossSearch" placeholder="พิมพ์คำศัพท์ เช่น cache, stable, Unicode...">
+    <div class="table-wrap"><table id="glossTable"><tr><th>คำศัพท์</th><th>ความหมาย</th></tr>
+    <tr><td>Algorithm</td><td>ชุดขั้นตอนที่ชัดเจนเพื่อแก้ปัญหา</td></tr><tr><td>Abstraction</td><td>ซ่อนรายละเอียดที่ไม่จำเป็น</td></tr><tr><td>Array</td><td>ชุดข้อมูลชนิดเดียวกัน เข้าถึงด้วย index</td></tr><tr><td>Record</td><td>ชุดข้อมูลต่างชนิดกัน เข้าถึงด้วยชื่อฟิลด์</td></tr><tr><td>Architecture</td><td>คุณสมบัติของระบบที่โปรแกรมเมอร์มองเห็น</td></tr><tr><td>Organization</td><td>การจัดวางและเชื่อมต่อหน่วยฮาร์ดแวร์</td></tr><tr><td>ALU</td><td>หน่วยคำนวณเลขคณิตและตรรกะ</td></tr><tr><td>Control Unit</td><td>หน่วยควบคุมการทำงานของ CPU</td></tr><tr><td>Program Counter (PC)</td><td>เก็บ address ของคำสั่งถัดไป</td></tr><tr><td>Instruction Register (IR)</td><td>เก็บคำสั่งปัจจุบัน</td></tr><tr><td>Cache</td><td>หน่วยความจำความเร็วสูงใกล้ CPU</td></tr><tr><td>Volatile</td><td>ข้อมูลหายเมื่อไม่มีไฟเลี้ยง</td></tr><tr><td>Two's complement</td><td>วิธีแทนจำนวนเต็มติดลบด้วย invert แล้วบวก 1</td></tr><tr><td>Encoding</td><td>ข้อตกลงการแทนข้อมูลด้วยรหัส</td></tr><tr><td>Code point</td><td>หมายเลขเฉพาะของอักขระใน Unicode</td></tr><tr><td>Glyph</td><td>รูปร่างที่ใช้วาดอักขระ</td></tr><tr><td>Stable sort</td><td>การเรียงที่รักษาลำดับเดิมของ key ที่เท่ากัน</td></tr><tr><td>In-place</td><td>ใช้งานพื้นที่หน่วยความจำเพิ่มเติมคงที่/น้อย</td></tr><tr><td>Comparison</td><td>การเปรียบเทียบค่าระหว่างข้อมูล</td></tr><tr><td>Heap</td><td>โครงสร้าง complete binary tree ที่มีเงื่อนไขลำดับค่า</td></tr><tr><td>Multiplexer</td><td>วงจรเลือกหนึ่งในหลาย input</td></tr><tr><td>Decoder</td><td>วงจรแปลงรหัสเป็น output line</td></tr><tr><td>Half Adder</td><td>วงจรบวกสองบิตที่ไม่มี carry-in</td></tr><tr><td>Full Adder</td><td>วงจรบวกที่รับ carry-in ได้</td></tr><tr><td>MTBF</td><td>Mean Time Between Failures</td></tr><tr><td>MTTR</td><td>Mean Time To Repair</td></tr>
+    </table></div>
+  </section>
+
+  <section class="section" id="exam">
+    <div class="eyebrow">FINAL REVIEW</div><h2>แบบทดสอบรวม</h2><p class="lead">ลองตอบโดยไม่เปิดบทเรียนก่อน แล้วค่อยย้อนกลับไปอ่านหัวข้อที่ยังไม่แม่น</p>
+    <div class="quiz" data-quiz="final">
+      <div class="q" data-answer="b"><b>1. ข้อใดเป็นขั้นตอนสุดท้ายของ Polya?</b><label><input type="radio" name="f1" value="a">Carry out</label><label><input type="radio" name="f1" value="b">Look back</label><label><input type="radio" name="f1" value="c">Understand</label></div>
+      <div class="q" data-answer="a"><b>2. หน่วยใดควบคุมลำดับการทำงานของ CPU?</b><label><input type="radio" name="f2" value="a">Control Unit</label><label><input type="radio" name="f2" value="b">ALU</label><label><input type="radio" name="f2" value="c">RAM</label></div>
+      <div class="q" data-answer="c"><b>3. 1 hexadecimal digit เท่ากับกี่ bits?</b><label><input type="radio" name="f3" value="a">2</label><label><input type="radio" name="f3" value="b">3</label><label><input type="radio" name="f3" value="c">4</label></div>
+      <div class="q" data-answer="a"><b>4. ASCII มี code points กี่ค่า?</b><label><input type="radio" name="f4" value="a">128</label><label><input type="radio" name="f4" value="b">256</label><label><input type="radio" name="f4" value="c">65,536</label></div>
+      <div class="q" data-answer="b"><b>5. Gate ใดเป็น universal gate?</b><label><input type="radio" name="f5" value="a">XOR</label><label><input type="radio" name="f5" value="b">NAND</label><label><input type="radio" name="f5" value="c">NOT เท่านั้น</label></div>
+      <div class="q" data-answer="c"><b>6. Binary Search ใช้ได้เมื่อใด?</b><label><input type="radio" name="f6" value="a">ข้อมูลเป็นข้อความเท่านั้น</label><label><input type="radio" name="f6" value="b">ข้อมูลไม่มีค่าซ้ำเท่านั้น</label><label><input type="radio" name="f6" value="c">ข้อมูลเรียงลำดับแล้ว</label></div>
+      <div class="q" data-answer="a"><b>7. Sorting แบบใดมี sorted prefix?</b><label><input type="radio" name="f7" value="a">Insertion Sort</label><label><input type="radio" name="f7" value="b">Heap Sort</label><label><input type="radio" name="f7" value="c">Binary Search</label></div>
+      <div class="q" data-answer="b"><b>8. ใน max-heap ค่าใดอยู่ที่ root?</b><label><input type="radio" name="f8" value="a">ค่าน้อยที่สุด</label><label><input type="radio" name="f8" value="b">ค่ามากที่สุด</label><label><input type="radio" name="f8" value="c">ค่ากลาง</label></div>
+      <button class="check" onclick="grade(this)">ส่งคำตอบและดูคะแนน</button><div class="feedback"></div>
+    </div>
+    <div class="cards"><article class="card"><h3>Checklist ก่อนสอบ</h3><ul><li>อธิบาย Polya 4 ขั้นได้</li><li>แยก Architecture / Organization ได้</li><li>อธิบาย FDE และ registers ได้</li><li>แปลง Binary / Octal / Hex ได้</li><li>อธิบาย Two's complement ได้</li><li>แยก ASCII / Unicode / UTF-8 / UTF-16 ได้</li><li>เขียน truth table ของ gates ได้</li><li>แยก Linear / Binary Search ได้</li><li>เปรียบเทียบ Sorting algorithms ได้</li></ul></article><article class="card"><h3>วิธีทบทวนที่แนะนำ</h3><ol><li>อ่านหัวข้อที่ยังไม่เข้าใจ</li><li>ปิดบทเรียนแล้วอธิบายด้วยคำของตัวเอง</li><li>ทำแบบทดสอบซ้ำ</li><li>ฝึก trace การค้นหาและเรียงข้อมูลด้วยมือ</li><li>ฝึกแปลงเลขฐานและเขียน truth table</li></ol></article></div>
+  </section>
+  <div class="footer">Computer Science Learning Hub · สร้างจากสรุปเอกสารที่ผู้เรียนแนบมา · ใช้เพื่อการศึกษาและทบทวนด้วยตนเอง</div>
+</main>
+</div>
+<script>
+const pages=[...document.querySelectorAll('.section')], nav=[...document.querySelectorAll('.nav button')];
+let visited=new Set();
+function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id!=='home')visited.add(id);updateProgress();window.scrollTo({top:0,behavior:'smooth'});}
+nav.forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function updateProgress(){let n=Math.round(visited.size/9*100);document.getElementById('progress').style.width=n+'%';document.getElementById('progressText').textContent='เรียนแล้ว '+visited.size+' จาก 9 หมวด ('+n+'%)';}
+function grade(btn){const box=btn.closest('.quiz'),qs=[...box.querySelectorAll('.q')];let score=0,answered=0;qs.forEach(q=>{let chosen=q.querySelector('input:checked');q.style.borderRadius='8px';q.style.padding='12px';if(chosen){answered++;let ok=chosen.value===q.dataset.answer;if(ok)score++;q.style.background=ok?'#17372f':'#3a2428';}else q.style.background='#2a2b31';});let fb=box.querySelector('.feedback');fb.textContent='ได้ '+score+'/'+qs.length+' คะแนน · ตอบแล้ว '+answered+'/'+qs.length+(score===qs.length?' — เยี่ยมมาก!': ' · ลองทบทวนข้อที่ยังผิดแล้วทำอีกครั้ง');fb.style.color=score===qs.length?'var(--green)':'var(--yellow)';}
+document.getElementById('search').addEventListener('input',e=>{let v=e.target.value.toLowerCase().trim();if(!v)return;let found=pages.filter(p=>p.id!=='home'&&p.innerText.toLowerCase().includes(v));if(found.length){go(found[0].id);}});
+document.getElementById('glossSearch').addEventListener('input',e=>{let v=e.target.value.toLowerCase();[...document.querySelectorAll('#glossTable tr')].slice(1).forEach(r=>r.style.display=r.innerText.toLowerCase().includes(v)?'':'none');});
+</script>
+<script>
+(()=>{const i=document.getElementById('cv'),o=document.getElementById('cvo');
+function steps(n,b){let s=[],r='';do{const q=Math.floor(n/b),d=(n%b).toString(b).toUpperCase();s.push(n+' ÷ '+b+' = '+q+' เศษ '+d);r=d+r;n=q}while(n);return s.join('\n')+'\n→ ฐาน '+b+' = '+r}
+function f(){const n=Number(i.value);o.textContent=i.value!==''&&Number.isSafeInteger(n)&&n>=0?steps(n,2)+'\n\n'+steps(n,16):'ใส่จำนวนเต็มตั้งแต่ 0'}
+i.addEventListener('input',f);f()})();
+</script>
+</body></html>
